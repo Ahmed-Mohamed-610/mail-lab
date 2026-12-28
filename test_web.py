@@ -56,7 +56,10 @@ if __name__ == "__main__":
         check("Missing anti-CSRF token rejected", call("POST", "/api/inbox", {}, token="bad")[0] == 403)
         check("Cross-origin request rejected", call("POST", "/api/inbox", {}, extra={"Origin": "https://example.invalid"})[0] == 403)
         check("Non-loopback mail host rejected", "Only the two local" in send_email("ali@lab.test", "demo123", "sara@lab.test", "Test", "Body", host="example.invalid"))
-        print("All 16 web checks passed.")
+        check("JSON arrays rejected", call("POST", "/api/inbox", [1,2])[0] == 400)
+        check("Missing fields produce a safe error", json.loads(call("POST", "/api/inbox", {})[1])["error"] == "Missing required field")
+        check("JSON charset accepted", call("POST", "/api/inbox", dict(server=0,account="sara@lab.test",password="demo123"), extra={"Content-Type":"application/json; charset=utf-8"})[0] == 200)
+        print("All 19 web checks passed.")
     finally:
         server.shutdown()
         server.server_close()
