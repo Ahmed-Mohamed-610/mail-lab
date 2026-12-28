@@ -6,6 +6,7 @@ from pathlib import Path
 import secrets
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import socket
 from urllib.parse import urlsplit
 import webbrowser
 
@@ -18,6 +19,8 @@ FILES = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", 
 
 
 class Handler(BaseHTTPRequestHandler):
+    timeout = 5  # bound incomplete local requests; demo is never public-facing
+
     def log_message(self, *_):
         pass
 
@@ -63,9 +66,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(403, {"error": "Local origin required"})
         try:
             size = int(self.headers.get("Content-Length", "0"))
-            if not 0 < size <= 50_000 or self.headers.get("Content-Type") != "application/json":
+            if not 0 < size <= 50_000 or self.headers.get_content_type() != "application/json":
                 raise ValueError("Invalid request")
-            d = json.loads(self.rfile.read(size))
+            raw = self.rfile.read(size)
+            if len(raw) != size:
+                raise ValueError("Incomplete request")
+            d = json.loads(raw)
+            if not isinstance(d, dict):
+                raise ValueError("Expected a JSON object")
             server = d["server"]
             if type(server) is not int or server not in (0, 1) or d["account"] not in USERS:
                 raise ValueError("Choose a lab account and server")
@@ -84,8 +92,12 @@ class Handler(BaseHTTPRequestHandler):
                 status = send_email(account, secret, d["recipient"], d["subject"], d["body"], host)
                 return self.reply(200, {"ok": status.startswith("Email Sent Successfully"), "status": status})
             return self.reply(404, {"error": "Not found"})
-        except (KeyError, ValueError, TypeError) as error:
-            return self.reply(400, {"error": str(error)})
+        except socket.timeout:
+            return self.reply(408, {"error": "Request timed out"})
+        except KeyError:
+            return self.reply(400, {"error": "Missing required field"})
+        except (ValueError, TypeError):
+            return self.reply(400, {"error": "Invalid request data"})
 
 
 def start_web(port=8765, demo=False):

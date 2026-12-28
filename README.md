@@ -70,3 +70,13 @@ This is deliberately a small controlled educational lab, not a production mail s
 `test_mail.py`, `test_web.py` — regression/integration scripts  
 `run.py` — original Tk desktop interface retained for compatibility  
 `test-results/` — logs from actual tests and browser QA
+
+### Local request validation
+The HTTP interface bounds incomplete requests with a five-second socket timeout, accepts JSON content-type parameters, rejects non-object payloads, and returns safe validation messages without exposing exception details. Additional integration checks cover malformed requests.
+
+### Current demo captures
+Actual local Chromium renderings, 2026-12-28, using only fictional/synthetic data. All non-loopback requests were blocked during testing.
+
+![Desktop demonstration](docs/current-demo-desktop.jpg)
+
+[Mobile demonstration](docs/current-demo-mobile.jpg)
