@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mail Lab — Secure Protocol Studio</title>
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><span class="logo">ML</span><div><strong>Mail Lab</strong><span>Secure protocol studio</span></div></div><div class="header-right"><span class="pill"><i></i> Local sandbox</span> <span class="tag">PORTFOLIO EDITION</span></div></header>
+<main>
+<section class="intro"><div><p class="overline">NETWORKING LAB / 01</p><h1>Local mail. Real protocols.</h1><p>Send and retrieve test messages over encrypted SMTP and IMAP. See the messages, latency, and TCP status without connecting to external mail.</p></div><div class="summary"><strong id="count">—</strong><span>Inbox messages</span></div></section>
+<section class="metrics" aria-label="protocol settings"><div><small>SMTP • SEND</small><strong id="smtp">465</strong><span>TLS session</span></div><div><small>IMAP • RECEIVE</small><strong id="imap">993</strong><span>TLS session</span></div><div><small>TCP • STATUS</small><strong>9999</strong><span>Local notifications</span></div><div><small>NETWORK</small><strong>127.0.0.x</strong><span>Loopback only</span></div></section>
+<section class="controls card"><div><label for="server">Lab server</label><select id="server"><option value="0">A · 127.0.0.1</option><option value="1">B · 127.0.0.2</option></select></div><div><label for="account">Test account</label><select id="account"><option>sara@lab.test</option></select></div><div><label for="password">Lab password</label><input id="password" type="password" value="demo123" autocomplete="off"></div><button id="refresh" class="primary">Refresh inbox</button></section>
+<div class="workspace"><section class="card compose"><div class="section-title"><h2>Compose</h2><span>SMTP</span></div><form id="form"><label for="recipient">Recipient</label><select id="recipient"></select><label for="subject">Subject</label><input id="subject" required maxlength="140" placeholder="Type a subject"><label for="body">Message</label><textarea id="body" rows="7" required placeholder="Write a local test message…"></textarea><button id="send" class="primary" type="submit">Send email</button></form><p class="footnote">Only fictional lab accounts. Messages are erased when the server stops.</p></section>
+<section class="card inbox"><div class="section-title"><h2>Inbox</h2><span id="inbox-label">IMAP</span></div><div class="inbox-grid"><div id="messages" class="message-list" aria-label="Messages"></div><article class="reader"><div id="message-view"><p class="empty">Choose a message to read its content.</p></div></article></div></section></div>
+<section class="card activity"><div class="section-title"><h2>Protocol activity</h2><span>SESSION LOG</span></div><p id="status" role="status">Ready. Select a test account and refresh.</p><ol id="events"></ol></section>
+<footer>Coursework team project • Portfolio edition • Local data only — no external email</footer>
+</main></body></html>

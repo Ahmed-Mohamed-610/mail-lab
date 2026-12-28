@@ -1,0 +1,50 @@
+Test mail server 127.0.0.1 | SMTP 1465 | IMAP 1993
+Test mail server 127.0.0.2 | SMTP 1465 | IMAP 1993
+Notification server listening on 127.0.0.1:9999
+Email Sent Successfully (0.097287 s)
+[14:05:19] Email Sent Successfully
+Notification TCP: 0.000431 s
+Email Sent Successfully (0.091179 s)
+[14:05:19] Email Sent Successfully
+Notification TCP: 0.038546 s
+Email Sent Successfully (0.092523 s)
+[14:05:19] Email Sent Successfully
+Notification TCP: 0.002014 s
+PASS | Actual app entry page served
+PASS | JavaScript bundle served
+PASS | Stylesheet served
+PASS | Local configuration
+Email Received Successfully (0.276044 s)
+[14:05:20] Email Received Successfully
+Notification TCP: 0.000219 s
+PASS | Demo messages received via real TLS transport
+PASS | Newest-first inbox and selected-message detail
+Email Sent Successfully (0.090489 s)
+[14:05:20] Email Sent Successfully
+Notification TCP: 0.000412 s
+PASS | Submit composer through HTTP/SMTP
+Email Received Successfully (0.310100 s)
+[14:05:20] Email Received Successfully
+Notification TCP: 0.000310 s
+PASS | Refresh retrieves sent text through IMAP
+Inbox Empty (0.132752 s)
+[14:05:20] Inbox Empty
+Notification TCP: 0.000433 s
+PASS | Separate server inbox
+Inbox Empty (0.137999 s)
+[14:05:20] Inbox Empty
+Notification TCP: 0.000328 s
+PASS | Separate account inbox
+Email Receiving Failed (0.093107 s) - Invalid email or password
+[14:05:20] Email Receiving Failed
+Notification TCP: 0.000377 s
+PASS | Wrong credentials denied
+PASS | Invalid recipient rejected
+PASS | Unexpected host rejected
+PASS | Missing anti-CSRF token rejected
+PASS | Cross-origin request rejected
+Email Sending Failed (0.000008 s) - Only the two local lab servers are permitted.
+[14:05:20] Email Sending Failed
+Notification TCP: 0.000236 s
+PASS | Non-loopback mail host rejected
+All 16 web checks passed.

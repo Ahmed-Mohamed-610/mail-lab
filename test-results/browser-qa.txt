@@ -1,0 +1,9 @@
+Actual running browser verification — 2026-12-28.
+Observed test interface via managed local browser preview with actual backend.
+Loaded inbox for sara@lab.test on Server A, 3 real seeded SMTP-delivered lab messages.
+Selected “Updated meeting agenda” and saw Omar’s matching content.
+Changed sending account to Ali, recipient Sara, entered subject “Portfolio UI check” and body “This local message verifies the composer and selectable inbox.”
+Clicked Send email. Observed “Email Sent Successfully”.
+Switched to Sara, clicked Refresh inbox. Observed four messages and selected the new subject. Body exactly matched entered text.
+Clicked older “Delivery test completed”; matching message text retrieved. No external recipients or hosts.
+Observed final UI screenshot with four inbox entries and the selected older message.

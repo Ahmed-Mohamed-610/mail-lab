@@ -1,0 +1,55 @@
+Test mail server 127.0.0.1 | SMTP 1465 | IMAP 1993
+Test mail server 127.0.0.2 | SMTP 1465 | IMAP 1993
+Notification server listening on 127.0.0.1:9999
+Email Sent Successfully (0.096846 s)
+[14:05:17] Email Sent Successfully
+Notification TCP: 0.000533 s
+PASS | SMTP delivery on A
+Email Received Successfully (0.187378 s)
+[14:05:17] Email Received Successfully
+Notification TCP: 0.001211 s
+PASS | IMAP subject and body
+Inbox Empty (0.133082 s)
+[14:05:17] Inbox Empty
+Notification TCP: 0.000292 s
+PASS | Empty inbox
+Email Sent Successfully (0.099306 s)
+[14:05:17] Email Sent Successfully
+Notification TCP: 0.003472 s
+Email Received Successfully (0.195286 s)
+[14:05:18] Email Received Successfully
+Notification TCP: 0.000582 s
+PASS | Newest of two messages
+PASS | Unchanged poll
+Email Sent Successfully (0.093369 s)
+[14:05:18] Email Sent Successfully
+Notification TCP: 0.000340 s
+Email Received Successfully (0.187530 s)
+[14:05:18] Email Received Successfully
+Notification TCP: 0.000509 s
+PASS | UTF-8 on server B
+Inbox Empty (0.138310 s)
+[14:05:18] Inbox Empty
+Notification TCP: 0.000308 s
+PASS | Servers have separate inboxes
+Email Sending Failed (0.091449 s) - Check email and password.
+[14:05:18] Email Sending Failed
+Notification TCP: 0.000317 s
+PASS | Wrong SMTP password
+Email Receiving Failed (0.087547 s) - Invalid email or password
+[14:05:18] Email Receiving Failed
+Notification TCP: 0.000342 s
+PASS | Wrong IMAP password
+Email Sending Failed (0.089272 s) - Unknown test recipient.
+[14:05:18] Email Sending Failed
+Notification TCP: 0.000300 s
+PASS | Unknown recipient
+Email Sending Failed (0.000006 s) - Fill in all five fields.
+[14:05:18] Email Sending Failed
+Notification TCP: 0.000165 s
+PASS | Missing body
+Email Received Successfully (0.180733 s)
+[14:05:19] Email Received Successfully
+Notification TCP: 0.001865 s
+PASS | Recovery after errors
+All checks passed.
