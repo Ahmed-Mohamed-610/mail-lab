@@ -1,5 +1,7 @@
 # Mail Lab — Portfolio Edition
 
+[![Automated verification](https://github.com/Ahmed-Mohamed-610/mail-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ahmed-Mohamed-610/mail-lab/actions/workflows/ci.yml)
+
 A local SMTP/IMAP/TCP protocol studio based on the team's Computer Networks 00207N email client project. This is a separate portfolio revision; the original submission and evidence are unchanged.
 
 **Attribution:** This is based on a collaborative university Computer Networks team project. This repository contains a separate tested portfolio revision, with development and testing for demonstration. It does not claim solo authorship or disclose the other students’ identities.
